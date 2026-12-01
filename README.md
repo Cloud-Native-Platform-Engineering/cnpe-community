@@ -38,7 +38,7 @@ Meetings are listed on the [main CNCF calendar](https://www.cncf.io/calendar/)
 as well as the [CNCF Community Calendar](https://community.cncf.io/tag-app-delivery/). 
 -->
 
-- Agenda and Notes: <https://docs.google.com/document/d/1_smeS9-j-SuHJi0VXjx4g9xiD2-tgqhnlwf5oSMDQgg/edit#>
+- Agenda and Notes: <https://docs.google.com/document/d/10JwLDBX3IkkmFhzn8XjuWHYeD9icBQR3OQTS40hAp8A/edit#>
 - Meeting Link: TBD, please check announcments in the Slack channel.
 - Recordings of previous meetings:
   - Prior to June 2025: <https://www.youtube.com/watch?v=tr-A_HreMd4&list=PLjNzvzqUSpxKH8X7wNfYZtkH_ARSeeQH0>
