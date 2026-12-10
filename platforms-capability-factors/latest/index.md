@@ -11,8 +11,8 @@ weight: 30
 
 ## Abstract
 
-Platforms provide the tools necessary for organizations to deliver under increased speed and safety expectations.
-Historically, internal tooling was offered through either scaling a centralized team or autonomous individual teams.
+Platforms provide the tools necessary for organizations to deliver under increased speed and safety expectations by implementing common required capabilities once and sharing them amongst many consumers.
+Commonly, internal tooling was offered as platform capabilities through either scaling a centralized team or encouraging autonomous individual teams.
 While centralization reduces duplication of effort across an organization, purely scaling a single group often trades short-term relief for long-term limitations.
 
 This paper proposes a platform marketplace model as an alternative where domain experts contribute and operate capabilities independently, while a thin platform layer keeps them discoverable, composable, and governable.
@@ -58,7 +58,7 @@ A scaled centralized platform model often results in:
 </figure>
 <br/>
 
-A platform that operates as a capability marketplace solves these problems by defining a clear contribution model that enables capability producers to discover and build upon other teams' work, while sharing operational responsibilities appropriately across teams.
+A platform that operates as a capability marketplace solves these problems by defining a clear contribution model that enables capability producers to reduce operational overhead and even further reduce cost by discovering and building upon other teams' work.
 
 The question is not whether a centralized platform team can build high-quality capabilities, but whether a single team is able to maintain and expand a platform to suit its end users, and to keep pace with the needs of those users as the organization's needs increase.
 As organizations grow, expertise and needs naturally spread across teams.
@@ -66,7 +66,7 @@ Requiring capability contributions and updates to pass through a single team mak
 
 ## The Role of the Centralized Platform Group
 
-Despite the challenges with overcentralization of platform building, a level of centralized tooling is still useful for maintaining a coherent experience.
+Despite the challenges with overcentralization of platform building, a shared framework is still useful for maintaining a coherent experience.
 This leads to the temptation to treat fragmentation, user experience, and operational load as a single tooling gap, and to believe that choosing the single right platform technology or buying a specific vendor solution will solve these challenges.
 Choosing any product or technology requires making a trade-off decision between flexibility and usability ([cognitive load]({{< ref "/resources/glossary/latest#cognitive-load" >}})).
 More opinionated platforms trade flexibility for simplified usability over a smaller set of use-cases.
@@ -91,7 +91,7 @@ An alternative to a centralized platform model is an architecture that lets team
 The CNCF Platforms White Paper points in this direction, stating that the platform should be "the thinnest reasonable layer that provides consistency across provided implementations and meets an organization's requirements".
 Managed products or other internal teams can maintain the implementations, while the platform team's job is to keep those implementations consistent, compliant, and governable.
 
-Two familiar software architectures show how this can work in practice:
+Two familiar software architectures that enable independent contributions show how this can work in practice:
 
 - **Plugin systems** keep independent contributions consistent by using a shared framework or contracts.
 - **Microservices architectures** let teams ship contributions independently, without a shared language or codebase.
@@ -113,7 +113,7 @@ The platform marketplace model complements the [Platform Engineering Maturity Mo
 
 A capability is the unit of participation in a platform marketplace model.
 The [CNCF Platforms Glossary]({{< ref "/resources/glossary/latest#platform-capabilities" >}}) defines a **capability** as *a user outcome provided by the platform*.
-This document further specifies that a capability should strive to be **a self-contained service with a defined API, a managed lifecycle, which operates within the platform's participation contract**.
+This document further specifies that a capability should strive to be **a self-contained service with a defined API and a managed lifecycle, which operates within the platform's participation contract**.
 Consumers request instances of a capability and depend on those managed instances over time.
 As noted in the Platform Glossary, a capability delivers an *outcome*.
 Consumers aren't entirely passive in the lifecycle of a capability.
@@ -128,11 +128,11 @@ For example, implementing OpenTelemetry doesn't need direct expertise in the for
 The same logic can be applied to a platform capability.
 It is the choice of the capability producer to consider how complex, or simple, their API surface needs to be in order to enable the use cases required by their consumers.
 
-Three main roles emerge in a healthy platform marketplace that maps onto the "[capability provider]({{< ref "/resources/glossary/latest#platform-capability-provider" >}})", "[platform user]({{< ref "/resources/glossary/latest#platform-users" >}})", and "[platform team]({{< ref "/resources/glossary/latest#platform-team" >}})" roles described in the CNCF Platforms Glossary:
+Three main roles emerge in a healthy platform marketplace that map onto the "[capability provider]({{< ref "/resources/glossary/latest#platform-capability-provider" >}})", "[platform user]({{< ref "/resources/glossary/latest#platform-users" >}})", and "[platform team]({{< ref "/resources/glossary/latest#platform-team" >}})" roles described in the CNCF Platforms Glossary:
 
 - **Capability producers** are the specialist teams who build, contribute, and maintain capabilities, and they are accountable for satisfying the factors described below.
 - **Capability consumers** are the teams that request and use capabilities in the platform.
-- **Platform operators** own and run the core platform infrastructure through which capabilities are discovered, composed, and governed, and they build the guardrails that make the conformant path the easy path.
+- **Platform operators** own and run the core platform infrastructure through which capabilities are discovered, composed, and governed, and they build a contribution framework that enforces guardrails and makes the conformant path the easy path.
 
 <figure align="center">
 <img src="assets/marketplace-roles-and-exchanges.png" width=550px />
@@ -272,10 +272,11 @@ Operational Evidence is what makes the other four verifiable.</em></figcaption>
 
 A capability must define one API through which consumers provision, configure, update, observe, and delete their instances, without needing to know how the capability is built.
 Behind that API, producers are free to choose and change languages, runtimes, infrastructure, and automation, and to evolve those choices over time.
-The API carries a stable identifier, and if the contract changes, producers should publish a new version rather than mutate the existing one, so that consumers are not broken by a change they did not request.
+The API carries a clear schema and stable identifier, and if the contract changes, producers should publish a new version rather than mutate the existing one, enabling them to support consumers through migrations.
 
 Whatever sits above the API (for example, a command-line tool, a [web portal]({{< ref "/resources/glossary/latest#portal" >}}), an AI agent, an internal developer portal) is an interface choice, not a capability requirement.
-The same holds true across application environments - the API surface does not change just because the capability is deployed somewhere new, and environment-specific configuration is expressed as ordinary inputs to the same contract or is calculated by the capability itself, not through a separate interface.
+The same holds true across application environments, from local development all the way to production. 
+The API surface does not change just because the capability is deployed somewhere new, and environment-specific configuration is expressed as ordinary inputs to the same contract or is calculated by the capability itself, not through a separate interface. 
 
 This is what makes self-service work at scale.
 The contract simply defines inputs and output ensuring a consumer does not need to coordinate with the producer, learn a capability's implementation details, or discover additional entry points in order to use the capability.
@@ -328,7 +329,7 @@ Imperative: the consumer must know and run the steps themselves.</em></figcaptio
 #### Conformance tests for Declarative Inputs
 
 A capability satisfies this factor when it allows consumers to describe their intended outcome in terms of properties, and when the capability owns the translation from those properties into behavior over time.
-A new contract version is needed only when the consumer-facing API changes.
+Consumers should need to review their inputs when the consumer-facing API changes.
 Changes to the implementation behind the API, such as security fixes, dependency upgrades, tooling choices, or infrastructure changes, are the producer's to roll out and do not require consumers to adopt a new version.
 
 The cost of failing this factor is twofold.
@@ -427,7 +428,8 @@ Documentation answers what is supposed to be true: purpose, supported use, owner
 Telemetry answers what is actually true: health, status, lifecycle stage, compliance state, recent changes, and audit-relevant events.
 Both are delivered through the capability's own interfaces to the observability system and the platform's shared infrastructure, packaged with the capability rather than left for consumers to reconstruct.
 
-The evidence must serve every authorized actor, each of whom brings different questions including:
+Given the capability is intended to be self-served, it is the responsibility of the producer to ensure they expose the right information for their consumers.
+In addition, the evidence must serve not only the requester, but every authorized actor, each of whom brings different questions including, but not limited to:
 
 - Capability consumers can ask whether they can use the capability and what their obligations are.
 - Platform operations and leadership can ask whether the capability is worth continued investment.
