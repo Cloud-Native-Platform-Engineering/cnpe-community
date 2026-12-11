@@ -8,7 +8,7 @@ This page is representative of the Platforms WG at time of archival, so the info
 
 ## Charter
 
-The [charter](./charter) describes the mission and tactics of the Platforms working group (WG).
+The [charter](./charter) folder now holds a draft charter for the Platform Engineering User Group. See git history for the [Platforms WG charter](https://github.com/Cloud-Native-Platform-Engineering/cnpe-community/blob/b7261cb/platforms-wg/charter/README.md).
 To participate join us on Slack at
 [#platform-engineering](https://cloud-native.slack.com/archives/C020RHD43BP)
 or the meetings described below.
