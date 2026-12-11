@@ -32,18 +32,17 @@ The group exists to:
 ### In scope
 
 - The practice of building and operating cloud native platforms.
-- Treating platforms as products, and their users as customers.
+- Embracing platforms as a product, by analyzing user needs and scaling the builders' experience.
 - Platform maturity and how to assess it.
-- Shared platform engineering terminology.
+- Defining platform engineering terminology.
 - Meetings, articles, talks, and a presence at KubeCon + CloudNativeCon.
 
 Members include:
 
 - Platform consumers and end users
 - Platform developers, maintainers, and providers
-- Internal service providers
 - Project maintainers and contributors
-- Security, networking, storage, and other specialists whose work touches platforms
+- Specialists with input to the platform, from security and networking to any other area it touches
 
 ### Out of scope
 
@@ -52,8 +51,6 @@ Members include:
 - Creating new standards.
 - Creating new CNCF projects.
 - Support for individual users or products.
-
-**Open:** confirm this list. The standards and projects items come from the previous charter, and the support item is new.
 
 ## Deliverables and initiatives
 
@@ -66,8 +63,6 @@ The group maintains:
 Current work includes the [Content Club](https://www.cloudnativeplatforms.com/initiatives/content-club/), [Platform as a Product](https://www.cloudnativeplatforms.com/initiatives/platform-as-a-product/), the [Platform Maturity Model Assessment](https://www.cloudnativeplatforms.com/initiatives/platform-maturity-model-assessment/), and Platform Factors.
 
 The [initiatives page](https://www.cloudnativeplatforms.com/initiatives/) is the list of current initiatives. Initiatives follow the [requirements for UG initiatives](https://github.com/cncf/tab/blob/main/governance/ug-governance.md#initiatives), including a chair as sponsor.
-
-**Open:** the governance expects initiatives to be time bound, normally no longer than two quarters. Decide whether ongoing work such as the Content Club is an initiative or a recurring activity of the group.
 
 ## Governance
 
